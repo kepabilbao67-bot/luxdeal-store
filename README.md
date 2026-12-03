@@ -81,20 +81,14 @@ cd luxdeal
 ```
 
 ### 2. Configura tus afiliados
-Edita `config-afiliados.js`:
+Edita solo el bloque de arriba de `config-afiliados.js`. Todos los botones de la web sacan su enlace de ahí:
 ```javascript
-// Reemplaza con tu tag real de Amazon
-amazon: {
-    tag: 'TU-TAG-REAL-21',  // ← Pon tu tag aquí
-    ...
-}
-
-// Reemplaza con tu Awin Affiliate ID
-awin: {
-    affiliateId: 'TU-ID-REAL',  // ← Pon tu ID aquí
-    ...
-}
+const MIS_IDS_AFILIADO = {
+    amazonTag: 'tutienda-21',      // ← tu ID de seguimiento de Amazon Afiliados
+    awinPublisherId: '1234567',    // ← tu Publisher ID de Awin (Zalando, El Corte Inglés, Bodeboca)
+};
 ```
+Mientras un ID esté vacío, los enlaces funcionan pero esa tienda no paga comisión.
 
 ### 3. Abre en navegador
 ```bash

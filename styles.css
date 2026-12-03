@@ -1161,6 +1161,15 @@ a {
     font-weight: 600;
 }
 
+.cart-item-info .cart-item-buy {
+    display: inline-block;
+    margin-left: 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--primary);
+    text-decoration: underline;
+}
+
 .cart-item-remove {
     background: none;
     border: none;

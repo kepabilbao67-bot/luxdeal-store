@@ -87,6 +87,7 @@ function updateCart() {
                 <div class="cart-item-info">
                     <h4>${item.name}</h4>
                     <span class="cart-item-price">$${item.price.toFixed(2)} x ${item.quantity}</span>
+                    <a class="cart-item-buy" href="${typeof getAffiliateLinkByName === 'function' ? getAffiliateLinkByName(item.name) : '#ofertas'}" target="_blank" rel="sponsored noopener">Comprar &rarr;</a>
                 </div>
                 <button class="cart-item-remove" onclick="removeFromCart(${index})">&#10005;</button>
             </div>
@@ -115,11 +116,14 @@ function showAddedFeedback(btn) {
 // ===== CHECKOUT - Redirect to store links =====
 document.getElementById('checkoutBtn').addEventListener('click', () => {
     if (cart.length === 0) return;
-    showNotification('Redirigiendo a las tiendas oficiales para completar tu compra...');
-    // In production, this would redirect to each store's affiliate link
-    setTimeout(() => {
-        showNotification('En produccion, te redirigimos a Amazon/Zalando/etc para pagar directo.');
-    }, 2000);
+    // Cada producto se compra en su tienda: abrimos la del primero y el resto
+    // queda con su boton "Comprar" en la lista (el navegador bloquea abrir varias pestañas a la vez).
+    const first = cart[0];
+    const url = typeof getAffiliateLinkByName === 'function' ? getAffiliateLinkByName(first.name) : '#ofertas';
+    window.open(url, '_blank', 'noopener');
+    if (cart.length > 1) {
+        showNotification('Abrimos la tienda del primer producto. Usa "Comprar" en cada uno de los demas.');
+    }
 });
 
 // ===== FILTER TABS =====
@@ -481,6 +485,8 @@ function openProductModal(productId) {
     document.getElementById('modalDescription').textContent = product.description;
     document.getElementById('modalSource').textContent = `Vendido y enviado por ${product.source}`;
     document.getElementById('modalBuyNow').textContent = `Comprar en ${product.source}`;
+    document.getElementById('modalBuyNow').href = typeof getAffiliateLink === 'function' ? getAffiliateLink(productId) : '#ofertas';
+    document.getElementById('modalBuyNow').rel = 'sponsored noopener';
 
     if (product.originalPrice) {
         document.getElementById('modalOriginalPrice').textContent = `$${product.originalPrice.toFixed(2)}`;
