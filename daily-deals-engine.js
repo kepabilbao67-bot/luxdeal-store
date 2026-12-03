@@ -24,7 +24,7 @@ const DEALS_DATABASE = [
         discount: 45,
         store: 'Amazon',
         image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&h=400&fit=crop',
-        affiliateUrl: 'https://www.amazon.es/dp/B0BX4S79FL?tag=luxdeal-21',
+        affiliateUrl: '',  // lo genera config-afiliados.js (getAffiliateLink)
         description: 'Zapatillas Nike Air Max 90 Premium con unidad Air visible. Comodidad excepcional.',
         rating: 4.8,
         reviews: 2847,
@@ -42,7 +42,7 @@ const DEALS_DATABASE = [
         discount: 35,
         store: 'El Corte Ingles',
         image: 'https://images.unsplash.com/photo-1474722883778-792e7990302f?w=400&h=400&fit=crop',
-        affiliateUrl: '#',
+        affiliateUrl: '',  // lo genera config-afiliados.js (getAffiliateLink)
         description: 'Jamon iberico de bellota 100% raza iberica. Curado 36 meses en bodega natural.',
         rating: 4.9,
         reviews: 1203,
@@ -60,7 +60,7 @@ const DEALS_DATABASE = [
         discount: 40,
         store: 'Amazon',
         image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop',
-        affiliateUrl: 'https://www.amazon.es/dp/B0BX3L1PTK?tag=luxdeal-21',
+        affiliateUrl: '',  // lo genera config-afiliados.js (getAffiliateLink)
         description: 'Auriculares inalambricos con cancelacion de ruido lider. 30h bateria.',
         rating: 4.9,
         reviews: 5621,
@@ -78,7 +78,7 @@ const DEALS_DATABASE = [
         discount: 30,
         store: 'Sephora',
         image: 'https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&h=400&fit=crop',
-        affiliateUrl: '#',
+        affiliateUrl: '',  // lo genera config-afiliados.js (getAffiliateLink)
         description: 'Eau de Toilette con bergamota de Calabria y Ambroxan. El mas vendido.',
         rating: 4.8,
         reviews: 8432,
@@ -96,7 +96,7 @@ const DEALS_DATABASE = [
         discount: 55,
         store: 'Zalando',
         image: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=400&h=400&fit=crop',
-        affiliateUrl: '#',
+        affiliateUrl: '',  // lo genera config-afiliados.js (getAffiliateLink)
         description: 'Polo algodon pique premium. Logo bordado. Multiples colores disponibles.',
         rating: 4.5,
         reviews: 967,
@@ -114,7 +114,7 @@ const DEALS_DATABASE = [
         discount: 40,
         store: 'Bodeboca',
         image: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=400&h=400&fit=crop',
-        affiliateUrl: '#',
+        affiliateUrl: '',  // lo genera config-afiliados.js (getAffiliateLink)
         description: 'Vino tinto D.O. Ribera del Duero. 95 puntos Parker. Crianza 5 anos.',
         rating: 4.9,
         reviews: 342,
@@ -132,7 +132,7 @@ const DEALS_DATABASE = [
         discount: 30,
         store: 'Amazon',
         image: 'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=400&fit=crop',
-        affiliateUrl: 'https://www.amazon.es/dp/B09MHGMKX4?tag=luxdeal-21',
+        affiliateUrl: '',  // lo genera config-afiliados.js (getAffiliateLink)
         description: 'Aspiradora sin cable con laser. Sensor piezoelectrico. 60 min autonomia.',
         rating: 4.7,
         reviews: 3104,
@@ -150,7 +150,7 @@ const DEALS_DATABASE = [
         discount: 25,
         store: 'Amazon',
         image: 'https://images.unsplash.com/photo-1546868871-af0de0ae72be?w=400&h=400&fit=crop',
-        affiliateUrl: 'https://www.amazon.es/dp/B0CHWRXH8B?tag=luxdeal-21',
+        affiliateUrl: '',  // lo genera config-afiliados.js (getAffiliateLink)
         description: 'Cancelacion activa de ruido 2x. Audio espacial. 30h con estuche.',
         rating: 4.8,
         reviews: 12847,
@@ -168,7 +168,7 @@ const DEALS_DATABASE = [
         discount: 20,
         store: 'El Corte Ingles',
         image: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=400&h=400&fit=crop',
-        affiliateUrl: '#',
+        affiliateUrl: '',  // lo genera config-afiliados.js (getAffiliateLink)
         description: 'La legendaria Creme de la Mer. Hidratacion profunda con Miracle Broth.',
         rating: 4.9,
         reviews: 1856,
@@ -186,7 +186,7 @@ const DEALS_DATABASE = [
         discount: 36,
         store: 'Amazon',
         image: 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&h=400&fit=crop',
-        affiliateUrl: 'https://www.amazon.es/dp/B0CS5XXXXX?tag=luxdeal-21',
+        affiliateUrl: '',  // lo genera config-afiliados.js (getAffiliateLink)
         description: 'El smartphone mas potente de Samsung. S Pen integrado. IA Galaxy AI.',
         rating: 4.7,
         reviews: 6234,
@@ -204,7 +204,7 @@ const DEALS_DATABASE = [
         discount: 47,
         store: 'Zalando',
         image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop',
-        affiliateUrl: '#',
+        affiliateUrl: '',  // lo genera config-afiliados.js (getAffiliateLink)
         description: 'Las zapatillas de running mas ligeras de Adidas. Boost mejorado.',
         rating: 4.6,
         reviews: 2341,
@@ -222,7 +222,7 @@ const DEALS_DATABASE = [
         discount: 43,
         store: 'Amazon',
         image: 'https://images.unsplash.com/photo-1585515320310-259814833e62?w=400&h=400&fit=crop',
-        affiliateUrl: 'https://www.amazon.es/dp/B00005QFPH?tag=luxdeal-21',
+        affiliateUrl: '',  // lo genera config-afiliados.js (getAffiliateLink)
         description: 'Cocotte redonda hierro fundido esmaltado. Apta horno y todas las cocinas.',
         rating: 4.9,
         reviews: 4521,
@@ -240,7 +240,7 @@ const DEALS_DATABASE = [
         discount: 40,
         store: 'Amazon',
         image: 'https://images.unsplash.com/photo-1474979266404-7f28fc72bc66?w=400&h=400&fit=crop',
-        affiliateUrl: 'https://www.amazon.es/dp/B08XXXXX?tag=luxdeal-21',
+        affiliateUrl: '',  // lo genera config-afiliados.js (getAffiliateLink)
         description: 'AOVE cosecha temprana. Arbequina Jaen. Prensado en frio primera extraccion.',
         rating: 4.8,
         reviews: 1893,
@@ -258,7 +258,7 @@ const DEALS_DATABASE = [
         discount: 38,
         store: 'Amazon',
         image: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400&h=400&fit=crop',
-        affiliateUrl: 'https://www.amazon.es/dp/B0CCZ1L4XX?tag=luxdeal-21',
+        affiliateUrl: '',  // lo genera config-afiliados.js (getAffiliateLink)
         description: 'Auriculares premium Bose con Immersive Audio. ANC adaptativa. 24h bateria.',
         rating: 4.7,
         reviews: 3892,
@@ -276,7 +276,7 @@ const DEALS_DATABASE = [
         discount: 34,
         store: 'Sephora',
         image: 'https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=400&h=400&fit=crop',
-        affiliateUrl: '#',
+        affiliateUrl: '',  // lo genera config-afiliados.js (getAffiliateLink)
         description: 'Fragancia unisex intensa con orquidea negra y especias oscuras. Iconica.',
         rating: 4.7,
         reviews: 2156,
@@ -399,7 +399,7 @@ class DailyDealsEngine {
                         <span class="stars">${'★'.repeat(Math.floor(deal.rating))} (${deal.reviews.toLocaleString()})</span>
                         <span class="deal-expires">Expira: ${new Date(deal.expiresDate).toLocaleDateString('es-ES')}</span>
                     </div>
-                    <a href="${deal.affiliateUrl}" target="_blank" class="btn btn-primary">Comprar en ${deal.store} →</a>
+                    <a href="${typeof getAffiliateLink === 'function' ? getAffiliateLink(deal.id) : (deal.affiliateUrl || '#ofertas')}" target="_blank" rel="sponsored noopener" class="btn btn-primary">Comprar en ${deal.store} →</a>
                 </div>
             </div>
         </div>`;

@@ -386,19 +386,19 @@ class ErrorMonitor {
         // 4. Validate affiliate config
         if (typeof AFFILIATE_CONFIG !== 'undefined') {
             console.log('[Monitor] Verificando config afiliados...');
-            if (AFFILIATE_CONFIG.amazon.tag === 'luxdeal-21') {
+            if (!AFFILIATE_CONFIG.amazon.tag) {
                 this.addWarning({
                     type: 'config',
                     productName: 'Amazon Associates',
-                    message: 'Tag de Amazon Associates aun es el de ejemplo. Reemplaza con tu tag real.',
+                    message: 'Falta tu tag de Amazon Afiliados en config-afiliados.js (MIS_IDS_AFILIADO.amazonTag).',
                     timestamp: new Date().toISOString()
                 });
             }
-            if (AFFILIATE_CONFIG.awin.affiliateId === '000000') {
+            if (!AFFILIATE_CONFIG.awin.affiliateId) {
                 this.addWarning({
                     type: 'config',
                     productName: 'Awin',
-                    message: 'Awin Affiliate ID aun es 000000. Registrate y pon tu ID real.',
+                    message: 'Falta tu Publisher ID de Awin en config-afiliados.js (MIS_IDS_AFILIADO.awinPublisherId).',
                     timestamp: new Date().toISOString()
                 });
             }

@@ -5,7 +5,7 @@
  * Strategy: Cache First for static assets, Network First for pages.
  */
 
-const CACHE_NAME = 'luxdeal-v1.0';
+const CACHE_NAME = 'luxdeal-v1.1';
 const STATIC_ASSETS = [
     '/',
     '/index.html',

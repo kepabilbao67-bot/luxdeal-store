@@ -57,12 +57,14 @@ document.querySelectorAll('.quick-add').forEach(btn => {
         e.stopPropagation();
         const name = btn.dataset.name;
         const price = parseFloat(btn.dataset.price);
+        const card = btn.closest('.product-card');
+        const id = card ? card.dataset.product : undefined;
 
         const existingItem = cart.find(item => item.name === name);
         if (existingItem) {
             existingItem.quantity++;
         } else {
-            cart.push({ name, price, quantity: 1 });
+            cart.push({ id, name, price, quantity: 1 });
         }
 
         updateCart();
@@ -87,6 +89,7 @@ function updateCart() {
                 <div class="cart-item-info">
                     <h4>${item.name}</h4>
                     <span class="cart-item-price">$${item.price.toFixed(2)} x ${item.quantity}</span>
+                    <a class="cart-item-buy" href="${typeof getAffiliateLinkByName === 'function' ? cartItemLink(item) : '#ofertas'}" target="_blank" rel="sponsored noopener">Comprar &rarr;</a>
                 </div>
                 <button class="cart-item-remove" onclick="removeFromCart(${index})">&#10005;</button>
             </div>
@@ -94,6 +97,11 @@ function updateCart() {
         cartFooter.style.display = 'flex';
         cartTotal.textContent = `$${totalPrice.toFixed(2)}`;
     }
+}
+
+// Enlace de compra de un producto de la lista: por su numero si lo tenemos, si no por nombre
+function cartItemLink(item) {
+    return item.id ? getAffiliateLink(item.id) : getAffiliateLinkByName(item.name);
 }
 
 function removeFromCart(index) {
@@ -115,11 +123,14 @@ function showAddedFeedback(btn) {
 // ===== CHECKOUT - Redirect to store links =====
 document.getElementById('checkoutBtn').addEventListener('click', () => {
     if (cart.length === 0) return;
-    showNotification('Redirigiendo a las tiendas oficiales para completar tu compra...');
-    // In production, this would redirect to each store's affiliate link
-    setTimeout(() => {
-        showNotification('En produccion, te redirigimos a Amazon/Zalando/etc para pagar directo.');
-    }, 2000);
+    // Cada producto se compra en su tienda: abrimos la del primero y el resto
+    // queda con su boton "Comprar" en la lista (el navegador bloquea abrir varias pestañas a la vez).
+    const first = cart[0];
+    const url = typeof getAffiliateLinkByName === 'function' ? cartItemLink(first) : '#ofertas';
+    window.open(url, '_blank', 'noopener');
+    if (cart.length > 1) {
+        showNotification('Abrimos la tienda del primer producto. Usa "Comprar" en cada uno de los demas.');
+    }
 });
 
 // ===== FILTER TABS =====
@@ -412,7 +423,9 @@ document.addEventListener('keydown', (e) => {
 // ===== PRODUCT MODAL =====
 let modalQuantity = 1;
 
+let currentModalProductId;
 function openProductModal(productId) {
+    currentModalProductId = productId;
     const product = productData[productId];
     if (!product) return;
 
@@ -464,7 +477,7 @@ function openProductModal(productId) {
             const price = parseFloat(document.getElementById('modalPrice').textContent.replace('$', ''));
             const existing = cart.find(item => item.name === name);
             if (existing) existing.quantity += modalQuantity;
-            else cart.push({ name, price, quantity: modalQuantity });
+            else cart.push({ id: currentModalProductId, name, price, quantity: modalQuantity });
             updateCart();
             closeProductModal();
             showNotification(`"${name}" agregado a tu lista`);
@@ -481,6 +494,8 @@ function openProductModal(productId) {
     document.getElementById('modalDescription').textContent = product.description;
     document.getElementById('modalSource').textContent = `Vendido y enviado por ${product.source}`;
     document.getElementById('modalBuyNow').textContent = `Comprar en ${product.source}`;
+    document.getElementById('modalBuyNow').href = typeof getAffiliateLink === 'function' ? getAffiliateLink(productId) : '#ofertas';
+    document.getElementById('modalBuyNow').rel = 'sponsored noopener';
 
     if (product.originalPrice) {
         document.getElementById('modalOriginalPrice').textContent = `$${product.originalPrice.toFixed(2)}`;

@@ -48,7 +48,7 @@ ${emoji[deal.category] || '🏷️'} *${deal.name}*
 🏪 Tienda: ${deal.store}
 ⭐ ${deal.rating}/5 (${deal.reviews.toLocaleString()} resenas)
 
-🔗 [Comprar en ${deal.store}](${deal.affiliateUrl || 'https://stellular-naiad-fd59fa.netlify.app/#ofertas'})
+🔗 [Comprar en ${deal.store}](${deal.affiliateUrl || 'https://luxdeal-ofertas.netlify.app/#ofertas'})
 `.trim();
 }
 

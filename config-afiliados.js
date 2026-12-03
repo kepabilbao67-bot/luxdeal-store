@@ -1,185 +1,123 @@
 /**
  * CONFIGURACION DE AFILIADOS - LUXDEAL
  * =====================================
- * 
- * INSTRUCCIONES:
- * 1. Registrate en cada programa (ver GUIA-AFILIADOS.md)
- * 2. Reemplaza los valores de ejemplo con tus datos reales
- * 3. Incluye este archivo ANTES de script.js en tu HTML
- * 
- * Una vez configurado, todos los links "Verificar en..." y "Comprar en..."
- * se generaran automaticamente con tus enlaces de afiliado.
+ *
+ * SOLO TIENES QUE TOCAR EL BLOQUE "TUS IDS" DE AQUI ABAJO.
+ * Todos los botones de la web ("Verificar en...", "Comprar en...", la oferta
+ * del dia y la lista de favoritos) sacan su enlace de este archivo.
+ *
+ * Mientras un ID este vacio, el enlace sigue funcionando (lleva a la tienda),
+ * pero no cobras comision por esa tienda. En cuanto pegas tu ID, empiezas a cobrar.
+ *
+ * Como conseguir cada ID: ver GUIA-AFILIADOS.md
  */
+
+// ===================== TUS IDS =====================
+const MIS_IDS_AFILIADO = {
+    // Amazon Afiliados (https://afiliados.amazon.es) -> tu "ID de seguimiento", ej: 'tutienda-21'
+    amazonTag: '',
+
+    // Awin (https://www.awin.com/es/afiliados) -> tu "Publisher ID", solo numeros, ej: '1234567'
+    // Sirve para Zalando, El Corte Ingles y Bodeboca, siempre que te acepten en cada programa.
+    awinPublisherId: '',
+};
+// ===================================================
 
 const AFFILIATE_CONFIG = {
 
-    // ===== AMAZON ASSOCIATES =====
-    // Registro: https://affiliate-program.amazon.com/
-    // Para España: https://afiliados.amazon.es/
     amazon: {
-        enabled: true,
-        tag: 'luxdeal-21',  // REEMPLAZA con tu tag real (ej: tutienda-21)
+        tag: MIS_IDS_AFILIADO.amazonTag.trim(),
         domain: 'www.amazon.es',
-        // Comisiones: Moda 4-6%, Electronica 1-3%, Belleza 3-6%, Hogar 3-5%
-        generateLink: function(productUrl) {
-            if (productUrl.includes('amazon')) {
-                return productUrl + (productUrl.includes('?') ? '&' : '?') + 'tag=' + this.tag;
-            }
-            return `https://${this.domain}/s?k=${encodeURIComponent(productUrl)}&tag=${this.tag}`;
+        // Busqueda en Amazon con tu tag: nunca da pagina rota y cobras por
+        // cualquier cosa que el cliente compre en las 24 h siguientes.
+        searchLink(query) {
+            const url = `https://${this.domain}/s?k=${encodeURIComponent(query)}`;
+            return this.tag ? `${url}&tag=${encodeURIComponent(this.tag)}` : url;
         }
     },
 
-    // ===== AWIN (Zalando, El Corte Ingles, ASOS, Nike, Dyson) =====
-    // Registro: https://www.awin.com/es/afiliados
     awin: {
-        enabled: true,
-        affiliateId: '000000',  // REEMPLAZA con tu Awin Affiliate ID real
-        // IDs de programas (los obtienes al ser aceptado en cada programa)
+        affiliateId: MIS_IDS_AFILIADO.awinPublisherId.trim(),
+        // ID de anunciante (mid) de cada tienda en Awin. Comprueba el tuyo en el
+        // panel de Awin al ser aceptado; si cambia, actualizalo aqui.
+        // Deja mid vacio si la tienda no esta en Awin o aun no te han aceptado.
         programs: {
-            zalando:      { mid: '11825', commission: '5-8%' },
-            elcorteingles:{ mid: '23243', commission: '2-6%' },
-            asos:         { mid: '19908', commission: '5-6%' },
-            nike:         { mid: '34498', commission: '5-11%' },
-            dyson:        { mid: '25291', commission: '4-8%' },
-            bodeboca:     { mid: '00000', commission: '8-12%' },
-            mediamarkt:   { mid: '00000', commission: '2-4%' },
-            pccomponentes:{ mid: '00000', commission: '2-6%' },
+            zalando:       { mid: '11825' },
+            elcorteingles: { mid: '23243' },
+            bodeboca:      { mid: '' },
         },
-        generateLink: function(programKey, destinationUrl) {
+        wrap(programKey, destinationUrl) {
             const program = this.programs[programKey];
-            if (!program) return destinationUrl;
+            if (!this.affiliateId || !program || !program.mid) return destinationUrl;
             return `https://www.awin1.com/cread.php?awinmid=${program.mid}&awinaffid=${this.affiliateId}&ued=${encodeURIComponent(destinationUrl)}`;
         }
-    },
-
-    // ===== SEPHORA =====
-    // Registro: https://r.creators.sephora.com/beauty/affiliates
-    sephora: {
-        enabled: true,
-        affiliateId: 'XXXXXX',  // REEMPLAZA con tu ID de Sephora affiliates
-        domain: 'www.sephora.es',
-        commission: '5-10%',
-        generateLink: function(productPath) {
-            return `https://${this.domain}${productPath}?affiliate_id=${this.affiliateId}`;
-        }
-    },
-
-    // ===== CJ AFFILIATE (Nike, Samsung, Adidas) =====
-    // Registro: https://www.cj.com/
-    cj: {
-        enabled: false,  // Habilitar cuando te registres
-        websiteId: '000000',  // Tu CJ website ID
-        programs: {
-            nike:    { cid: '000000' },
-            samsung: { cid: '000000' },
-            adidas:  { cid: '000000' },
-        }
-    },
-
-    // ===== RAKUTEN (Sephora alternativo, Lacoste, Mango) =====
-    // Registro: https://rakutenadvertising.com/
-    rakuten: {
-        enabled: false,  // Habilitar cuando te registres
-        mid: '000000',
     }
 };
 
-// ===== PRODUCTOS CON LINKS DE AFILIADO =====
-// Estos son los links reales que debes actualizar con URLs de producto
+// Pagina de busqueda de cada tienda (asi el enlace no se rompe si cambia la ficha del producto)
+const STORE_SEARCH = {
+    amazon:        q => AFFILIATE_CONFIG.amazon.searchLink(q),
+    zalando:       q => AFFILIATE_CONFIG.awin.wrap('zalando', `https://www.zalando.es/catalogo/?q=${encodeURIComponent(q)}`),
+    elcorteingles: q => AFFILIATE_CONFIG.awin.wrap('elcorteingles', `https://www.elcorteingles.es/search-nwx/1/?s=${encodeURIComponent(q)}`),
+    sephora:       q => `https://www.sephora.es/buscar?q=${encodeURIComponent(q)}`,
+    bodeboca:      q => AFFILIATE_CONFIG.awin.wrap('bodeboca', 'https://www.bodeboca.com/'),
+};
+
+// ===== QUE BUSCA CADA PRODUCTO Y EN QUE TIENDA =====
+// La clave es el numero de producto (data-product="N" en index.html, dNNN en daily-deals-engine.js)
 const PRODUCT_AFFILIATE_LINKS = {
-    '1': { // Nike Air Max 90
-        store: 'amazon',
-        url: 'https://www.amazon.es/dp/B0BX4S79FL',  // ASIN real de Nike Air Max
-        affiliateUrl: function() {
-            return AFFILIATE_CONFIG.amazon.generateLink(this.url);
-        }
-    },
-    '2': { // Jamon Iberico 5J
-        store: 'elcorteingles',
-        url: 'https://www.elcorteingles.es/alimentacion/A12345678-jamon-iberico-5j/',
-        affiliateUrl: function() {
-            return AFFILIATE_CONFIG.awin.generateLink('elcorteingles', this.url);
-        }
-    },
-    '3': { // Sony WH-1000XM5
-        store: 'amazon',
-        url: 'https://www.amazon.es/dp/B0BX3L1PTK',  // ASIN real
-        affiliateUrl: function() {
-            return AFFILIATE_CONFIG.amazon.generateLink(this.url);
-        }
-    },
-    '4': { // Dior Sauvage
-        store: 'sephora',
-        url: '/perfumes/dior-sauvage-eau-de-toilette/',
-        affiliateUrl: function() {
-            return AFFILIATE_CONFIG.sephora.generateLink(this.url);
-        }
-    },
-    '5': { // Ralph Lauren Polo
-        store: 'zalando',
-        url: 'https://www.zalando.es/ralph-lauren-polo-classic-fit.html',
-        affiliateUrl: function() {
-            return AFFILIATE_CONFIG.awin.generateLink('zalando', this.url);
-        }
-    },
-    '6': { // Vega Sicilia
-        store: 'bodeboca',
-        url: 'https://www.bodeboca.com/vino/vega-sicilia-valbuena',
-        affiliateUrl: function() {
-            return AFFILIATE_CONFIG.awin.generateLink('bodeboca', this.url);
-        }
-    },
-    '7': { // Dyson V15
-        store: 'amazon',
-        url: 'https://www.amazon.es/dp/B09MHGMKX4',  // ASIN real
-        affiliateUrl: function() {
-            return AFFILIATE_CONFIG.amazon.generateLink(this.url);
-        }
-    },
-    '8': { // AirPods Pro 2
-        store: 'amazon',
-        url: 'https://www.amazon.es/dp/B0CHWRXH8B',  // ASIN real
-        affiliateUrl: function() {
-            return AFFILIATE_CONFIG.amazon.generateLink(this.url);
-        }
-    },
-    '9': { // La Mer
-        store: 'elcorteingles',
-        url: 'https://www.elcorteingles.es/belleza/A87654321-la-mer-moisturizing-cream/',
-        affiliateUrl: function() {
-            return AFFILIATE_CONFIG.awin.generateLink('elcorteingles', this.url);
-        }
-    }
+    '1':  { store: 'amazon',        query: 'Nike Air Max 90 Premium' },
+    '2':  { store: 'elcorteingles', query: 'jamon iberico Cinco Jotas 5J' },
+    '3':  { store: 'amazon',        query: 'Sony WH-1000XM5' },
+    '4':  { store: 'sephora',       query: 'Dior Sauvage eau de toilette' },
+    '5':  { store: 'zalando',       query: 'Polo Ralph Lauren classic fit' },
+    '6':  { store: 'bodeboca',      query: 'Vega Sicilia Valbuena 5' },
+    '7':  { store: 'amazon',        query: 'Dyson V15 Detect Absolute' },
+    '8':  { store: 'amazon',        query: 'Apple AirPods Pro 2 USB-C' },
+    '9':  { store: 'elcorteingles', query: 'La Mer Creme de la Mer 60ml' },
+    '10': { store: 'amazon',        query: 'Samsung Galaxy S24 Ultra 256GB' },
+    '11': { store: 'zalando',       query: 'adidas Ultraboost Light' },
+    '12': { store: 'amazon',        query: 'Le Creuset cocotte hierro fundido 26 cm' },
+    '13': { store: 'amazon',        query: 'aceite oliva virgen extra cosecha temprana 5 litros' },
+    '14': { store: 'amazon',        query: 'Bose QuietComfort Ultra auriculares' },
+    '15': { store: 'sephora',       query: 'Tom Ford Black Orchid eau de parfum' },
 };
 
-/**
- * Funcion para generar el link de afiliado de un producto
- * Usa esto en lugar de href="#" en los botones "Verificar en..."
- */
+const LUXDEAL_FALLBACK_URL = '#ofertas';
+
+/** Enlace de afiliado de un producto. Acepta '7', 7 o 'd007'. */
 function getAffiliateLink(productId) {
-    const product = PRODUCT_AFFILIATE_LINKS[productId];
-    if (product) {
-        return product.affiliateUrl();
-    }
-    return '#';
+    const key = String(parseInt(String(productId).replace(/^d/, ''), 10));
+    const product = PRODUCT_AFFILIATE_LINKS[key];
+    if (!product || !STORE_SEARCH[product.store]) return LUXDEAL_FALLBACK_URL;
+    return STORE_SEARCH[product.store](product.query);
 }
 
-/**
- * Inicializar todos los links de afiliado al cargar la pagina
- * Reemplaza los href="#" de los .verify-link con links reales
- */
+/** Busca el producto por nombre (lo usa la lista de favoritos). */
+function getAffiliateLinkByName(name) {
+    if (typeof productData === 'object') {
+        const id = Object.keys(productData).find(k => productData[k].name === name);
+        if (id) return getAffiliateLink(id);
+    }
+    const cards = document.querySelectorAll('.product-card');
+    for (const card of cards) {
+        const h3 = card.querySelector('h3');
+        if (h3 && h3.textContent.trim() === name) return getAffiliateLink(card.dataset.product);
+    }
+    return AFFILIATE_CONFIG.amazon.searchLink(name);
+}
+
+/** Pone el enlace correcto en todos los "Verificar en..." de las tarjetas. */
 function initAffiliateLinks() {
     document.querySelectorAll('.product-card').forEach(card => {
-        const productId = card.dataset.product;
-        const verifyLink = card.querySelector('.verify-link');
-        if (verifyLink && productId && PRODUCT_AFFILIATE_LINKS[productId]) {
-            verifyLink.href = getAffiliateLink(productId);
+        const link = card.querySelector('.verify-link');
+        if (link && card.dataset.product) {
+            link.href = getAffiliateLink(card.dataset.product);
+            link.rel = 'sponsored noopener';
         }
     });
-    console.log('[LUXDEAL] Affiliate links initialized for', Object.keys(PRODUCT_AFFILIATE_LINKS).length, 'products');
 }
 
-// Auto-init when DOM is ready
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initAffiliateLinks);
 } else {
